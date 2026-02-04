@@ -13,192 +13,150 @@
             color: v.$primary;
         }
 
-        .contacto h2 {
-            font-size: 40px;
-
-            @media (max-width: v.$tablet) {
-                font-size: 30px;
-            }
-
-            @media (max-width: v.$telefono) {
-                font-size: 24px;
-            }
-        }
-
-        .contact-container {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 4rem;
-
-            // Glassmorphism
-            background: rgba(30, 41, 59, 0.5); // Slate 800 with opacity
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(148, 163, 184, 0.1);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease;
-
-            &:hover {
-                transform: translateY(-5px);
-                border-color: rgba(94, 234, 212, 0.2);
-                padding: 20px;
-                background: rgba(231, 245, 193, 0.212);
-                border-radius: 10px;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-
-                @media (max-width: v.$tablet) {
-                    padding: 15px;
-                }
-
-                @media (max-width: v.$telefono) {
-                    max-width: 90%;
-                }
-            }
-        }
-    }
-
-    h1 {
-        text-align: center;
-        font-size: 2rem;
-        margin-bottom: 20px;
-
         @media (max-width: v.$tablet) {
-            font-size: 1.8rem;
+            font-size: 3rem;
         }
 
-        @media (max-width: v.$telefono) {
-            font-size: 1.5rem;
+        @media (max-width: v.$mobile) {
+            // Assuming telefono maps to mobile or create a variable
+            font-size: 2.4rem;
         }
     }
+}
 
-    .contact-form {
-        display: flex;
-        flex-direction: column;
-        gap: 2.5rem;
-        gap: 20px;
+.contact-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 4rem;
 
-        @media (max-width: v.$telefono) {
-            gap: 15px;
-        }
+    // Glassmorphism
+    background: rgba(30, 41, 59, 0.5); // Slate 800 with opacity
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: rgba(94, 234, 212, 0.2);
+
+        // Removed the yellow/lime override to keep the premium theme
+        // usage of v.$primary is preferred
     }
 
-    .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.8rem;
+    @media (max-width: v.$tablet) {
+        padding: 3rem;
     }
 
-    label {
+    @media (max-width: v.$mobile) {
+        padding: 2rem;
+        width: 90%;
+    }
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+
+    @media (max-width: v.$mobile) {
+        gap: 1.5rem;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+label {
+    font-size: 1.4rem;
+    color: v.$text-secondary;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+input,
+textarea {
+    background-color: rgba(15, 23, 42, 0.6); // Darker slate
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 1.2rem 1.6rem;
+    border-radius: 6px;
+    color: v.$text-main;
+    font-family: v.$font-sans;
+    font-size: 1.6rem;
+    outline: none;
+    transition: all 0.2s ease;
+    width: 100%;
+
+    &::placeholder {
+        color: rgba(148, 163, 184, 0.5);
+    }
+
+    &:focus {
+        border-color: v.$primary;
+        box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.1);
+        background-color: rgba(15, 23, 42, 0.8);
+    }
+
+    @media (max-width: v.$mobile) {
+        padding: 1rem;
         font-size: 1.4rem;
-        color: v.$text-secondary;
-        font-weight: 500;
+    }
+}
 
-        @media (max-width: v.$tablet) {
-            gap: 10px;
-        }
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 2rem;
+
+    @media (max-width: v.$mobile) {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.submit-btn {
+    background: transparent;
+    color: v.$primary;
+    border: 1px solid v.$primary;
+    padding: 1.5rem 3rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-family: v.$font-sans;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    margin-top: 1rem;
+    align-self: flex-start;
+
+    &:hover {
+        background: rgba(94, 234, 212, 0.1);
+        transform: translateY(-2px);
     }
 
-    label {
-        font-size: 0.9rem;
-        margin-bottom: 5px;
-        color: #8b949e;
-
-        @media (max-width: v.$telefono) {
-            font-size: 0.8rem;
-        }
+    &:active {
+        transform: translateY(0);
     }
 
-    input,
-    textarea {
-        background-color: rgba(15, 23, 42, 0.6); // Darker slate
-        border: 1px solid rgba(148, 163, 184, 0.2);
-        padding: 1.2rem 1.6rem;
-        border-radius: 6px;
-        color: v.$text-main;
-        font-family: v.$font-sans;
-        font-size: 1.6rem;
-        outline: none;
-        transition: all 0.2s ease;
+    @media (max-width: v.$tablet) {
+        padding: 1.2rem 2.5rem;
+    }
 
-        &::placeholder {
-            color: rgba(148, 163, 184, 0.5);
-        }
-
-        &:focus {
-            border-color: v.$primary;
-            box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.1);
-            background-color: rgba(15, 23, 42, 0.8);
-
-            @media (max-width: v.$telefono) {
-                font-size: 0.9rem;
-                padding: 8px;
-            }
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .form-row {
-            display: flex;
-            gap: 2rem;
-
-            @media (max-width: v.$mobile) {
-                flex-direction: column;
-                gap: 2.5rem;
-                gap: 10px;
-
-                @media (max-width: v.$tablet) {
-                    flex-direction: column;
-                    gap: 15px;
-                }
-            }
-
-            .form-row .form-group {
-                flex: 1;
-            }
-
-            .submit-btn {
-                background: transparent;
-                color: v.$primary;
-                border: 1px solid v.$primary;
-                padding: 1.5rem 3rem;
-                border-radius: 4px;
-                cursor: pointer;
-                font-size: 1.4rem;
-                font-family: v.$font-sans; // Mono if available, but staying safe
-                font-weight: 600;
-                text-align: center;
-                transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
-                margin-top: 1rem;
-                align-self: flex-start;
-                transition: background-color 0.3s ease;
-
-                @media (max-width: v.$tablet) {
-                    font-size: 1.2rem;
-                    padding: 10px;
-                }
-
-                @media (max-width: v.$telefono) {
-                    font-size: 1rem;
-                    padding: 8px;
-                }
-            }
-
-            &:hover {
-                background: rgba(94, 234, 212, 0.1);
-                transform: translateY(-2px);
-            }
-
-            &:active {
-                transform: translateY(0);
-            }
-        }
-
-        .submit-btn:active {
-            background-color: #bcc726;
-        }
+    @media (max-width: v.$mobile) {
+        width: 100%;
+        padding: 1rem;
     }
 }
