@@ -1,245 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronny Mejía | Frontend Developer</title>
+  <meta name="description" content="Portafolio de Ronny Mejía, Product Designer y Frontend Developer.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio</title>
-  <meta name="description">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
-  <div class="encabezado-container">
-    <header class="encabezado">
-      <nav>
-        <ul class="encabezado__navegacion">
-          <li class="encabezado__navegacion--elemento" aria-label="Enlace a la página Home"><a href="#inicio">Inicio</a></li>
-          <li class="encabezado__navegacion--elemento" aria-label="Enlace a la página Portfolio"><a href="#sobre-mi">Sobre
-              mí</a>
-          </li>
-          <li class="encabezado__navegacion--elemento" aria-label="Enlace a la página Blog"><a href="#proyectos">Proyectos</a>
-          </li>
-          <li class="encabezado__navegacion--elemento" aria-label="Enlace a la página Pages"><a href="#habilidades">Habilidades</a>
-          </li>
-          <li class="encabezado__navegacion--elemento" aria-label="Enlace a la página Contact"><a href="#contacto">Contacto</a>
-          </li>
-        </ul>
-      </nav>
+  <!-- 3D Background Layer -->
+  <canvas id="bg-canvas"></canvas>
 
+  <!-- Spotlight Effect Layer -->
+  <div class="spotlight"></div>
+
+  <div class="screen-layout">
+
+    <!-- LEFT COLUMN (Fixed Header) -->
+    <header>
+      <div class="header-top">
+        <div class="main-info">
+          <h1>Ronny Mejía</h1>
+          <h2>Frontend Developer</h2>
+          <p>
+            Construyo experiencias digitales accesibles, perfectas y atractivas para la web.
+          </p>
+        </div>
+
+        <nav class="nav-links">
+          <div class="nav-item">
+            <a href="#about" class="active">
+              <span class="line"></span>
+              <span class="text">Sobre mí</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="#experience">
+              <span class="line"></span>
+              <span class="text">Experiencia</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="#projects">
+              <span class="line"></span>
+              <span class="text">Proyectos</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="social-links">
+        <a href="https://github.com/RonnyMejia" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/ronny-ma11-zuleta/" target="_blank" aria-label="LinkedIn"><i
+            class="fab fa-linkedin"></i></a>
+        <a href="mailto:ronnymijiazuleta@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://wa.me/573227798946" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
     </header>
-  </div>
 
-  <main>
-    <section id="inicio" class="presentation">
-      <article class="presentation__info">
-        <h1>Hola!, Soy Ronny Mejía</h1>
-        <h2>FrontEnd</h2>
-        <div class="contact-links">
-          <a href="https://www.linkedin.com/in/ronny-ma11-zuleta/" target="_blank" class="contact-button">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn">
-            LinkedIn
-          </a>
-          <a href="https://github.com/RonnyMejia" target="_blank" class="contact-button">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
-            GitHub
-          </a>
-          <a href="mailto:ronnymijiazuleta@gmail.com" class="contact-button">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" alt="Gmail">
-            Gmail
-          </a>
-          <a href="https://wa.me/573227798946" target="_blank" class="contact-button">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-            WhatsApp
-          </a>
-        </div>
-      </article>
-    </section>
+    <!-- RIGHT COLUMN (Scrollable Content) -->
+    <main>
 
-    <section class="about">
-      <div id="sobre-mi" class="about-section cuadro">
-        <h2>Sobre mí</h2>
+      <!-- ABOUT SECTION -->
+      <section id="about">
+        <div class="sticky-title">Sobre mí</div>
         <p>
-          Soy <strong>Ronny Mejía</strong>, un programador apasionado de Colombia por el <strong>desarrollo
-            web</strong> y el aprendizaje continuo en tecnología. Mi enfoque principal está en el <strong>desarrollo
-            front-end</strong>,
-          con experiencia en herramientas modernas como <strong>React</strong>, <strong>Next.js</strong> y
-          <strong>Three.js</strong>,
-          las cuales utilizo para crear <strong>interfaces interactivas</strong> y <strong>visualmente
-            atractivas</strong>.
+          En el 2022, decidí sumergirme en el mundo de la programación y desde entonces he estado creando cosas para la
+          web. Mi interés en el desarrollo web comenzó cuando quería personalizar mi perfil en una red social antigua,
+          lo
+          que me enseñó mucho sobre HTML y CSS.
         </p>
         <p>
-          He trabajado en diversos proyectos, desde el <strong>diseño de aplicaciones dinámicas</strong> hasta la
-          <strong>integración de bases de datos en la nube</strong> con <strong>AWS</strong> y <strong>Python</strong>.
-          Mi interés
-          por la <strong>tecnología</strong> y la <strong>innovación</strong> me motiva a buscar <strong>soluciones
-            eficientes</strong>
-          y <strong>escalables</strong>, que brinden una <strong>experiencia de usuario</strong> de alta calidad.
+          Hoy en día, he tenido el privilegio de construir software para agencias, start-ups y proyectos personales. Mi
+          enfoque principal en estos días es construir productos accesibles e inclusivos y experiencias digitales para
+          una variedad de clientes.
         </p>
         <p>
-          Soy un <strong>autodidacta</strong> que disfruta enfrentarse a <strong>desafíos complejos</strong> y colaborar
-          en equipos
-          para alcanzar <strong>objetivos comunes</strong>. Mi objetivo es combinar <strong>creatividad</strong>,
-          <strong>funcionalidad</strong>
-          y <strong>tecnología</strong> para desarrollar aplicaciones que generen un <strong>impacto
-            significativo</strong> y aporten
-          <strong>valor</strong>.
+          Recientemente he estado trabajando con tecnologías como <strong>React, Next.js, Three.js y Tailwind
+            CSS</strong>.
         </p>
-      </div>
-      <div class="figuras volteado">
-        <img class="circulo rotateCircle" src="/src/img/angel.png" alt="Ángel con alas" />
-        <img class="perfil rotateCircle" src="src/img/perfil.png" alt="perfil" loading="lazy" />
-        <img class="nube rotateCircle" src="/src/img/nube.png" alt="Nube flotante" />
-      </div>
+      </section>
 
+      <!-- EXPERIENCE SECTION -->
+      <section id="experience">
+        <div class="sticky-title">Experiencia</div>
 
-    </section>
-
-    <section id="proyectos" class="projects estilo">
-      <header class="cuadro">
-        <h2>Proyectos</h2>
-      </header>
-      <article>
-        <div class="swiper mySwiper">
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="product-content">
-                <div class="product-txt">
-                  <div id="video" class="product-video">
-                    <video autoplay muted loop>
-                      <source src="src/video/PRO3.mp4" type="video/mp4">
-                      Tu navegador no soporta la etiqueta de video.
-                    </video>
-                    <div class="overlay">
-                      <h2>Encriptador</h2>
-                      <p>Herramienta interactiva creada para encriptar y desencriptar textos. Cuenta con un diseño
-                        moderno y funcional, incluyendo un historial y botones bien organizados para realizar las
-                        acciones. Ideal para proyectos educativos o demostraciones técnicas.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        <!-- Job 1 -->
+        <div class="timeline-item">
+          <div class="date">2023 — ACTUALIDAD</div>
+          <div class="content">
+            <div class="role">Frontend Developer Freelance <span class="company">· Autónomo</span></div>
+            <p class="description">
+              Desarrollo y manutención de sitios web para clientes locales e internacionales. Implementación de diseños
+              modernos y optimización de rendimiento utilizando React y Sass.
+            </p>
+            <div class="tags">
+              <span>React</span>
+              <span>SCSS</span>
+              <span>JavaScript</span>
+              <span>WordPress</span>
             </div>
-
-            <div class="swiper-slide">
-              <div class="product-content">
-                <div class="product-txt">
-                  <div id="video" class="product-video">
-                    <video autoplay muted loop>
-                      <source src="src/video/PRO2.mp4" type="video/mp4">
-                      Tu navegador no soporta la etiqueta de video.
-                    </video>
-                    <div class="overlay">
-                      <h2>BlogDeCafé</h2>
-                      <p>Un blog dedicado a los amantes del café. Ofrece consejos, recetas y cursos relacionados con el
-                        mundo del café. Utiliza imágenes de alta calidad como fondo para crear una atmósfera acogedora y
-                        profesional.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
-            <div class="swiper-slide">
-              <div class="product-content">
-                <div class="product-txt">
-                  <div id="video" class="product-video">
-                    <video autoplay muted loop>
-                      <source src="src/video/PRO1.mp4" type="video/mp4">
-                      Tu navegador no soporta la etiqueta de video.
-                    </video>
-                    <div class="overlay">
-                      <h2>FrontEnd Store</h2>
-                      <p>Página web diseñada para representar una tienda en línea moderna. Incluye un diseño llamativo
-                        con colores vibrantes, un encabezado prominente con navegación y secciones destacadas como
-                        "Sobre Nosotros". Ideal para comercio electrónico o proyectos de diseño frontend.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
-      </article>
 
-    </section>
-
-
-    <section id="habilidades" class="skills-section">
-      <h2>Habilidades ✂️</h2>
-      <div class="skills-slider">
-        <div class="skills-track">
-          <img src="src/img/JavaScript-logo.png" alt="Image 1">
-          <img src="src/img/react-logo.png" alt="Image 2">
-          <img src="src/img/scss-logo.png" alt="Image 3">
-          <img src="src/img/three-logo.png" alt="Image 4">
-          <img src="src/img/talwind-logo.jpeg" alt="Image 5">
-          <img src="src/img/vue-logo.jpeg" alt="Image 6">
-          <img src="src/img/typescript-logo.png" alt="Image 7">
+        <!-- Job 2 -->
+        <div class="timeline-item">
+          <div class="date">2022 — 2023</div>
+          <div class="content">
+            <div class="role">Estudiante Full Stack <span class="company">· Oracle Next Education</span></div>
+            <p class="description">
+              Formación intensiva en desarrollo web, lógica de programación y gestión de proyectos ágiles. Creación de
+              múltiples proyectos prácticos evaluados por expertos de la industria.
+            </p>
+            <div class="tags">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>HTML/CSS</span>
+              <span>SQL</span>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
+      <!-- PROJECTS SECTION -->
+      <section id="projects">
+        <div class="sticky-title">Proyectos</div>
 
-
-    </section>
-
-
-    <section id="contacto" class="contacto">
-      <h2>Contacto</h2>
-      <div class="contact-container">
-        <form class="contact-form">
-          <div class="form-group">
-            <label for="name">Tu nombre</label>
-            <input type="text" id="name" placeholder="Escribe tu nombre">
+        <!-- Project 1 -->
+        <a href="#" class="project-card" target="_blank">
+          <div class="thumbnail">
+            <video autoplay muted loop playsinline src="src/video/PRO1.mp4"></video>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone">Teléfono</label>
-              <input type="tel" id="phone" placeholder="Escribe tu teléfono">
+          <div class="info">
+            <h4>FrontEnd Store <i class="fas fa-arrow-right"></i></h4>
+            <p>
+              Una plataforma de comercio electrónico diseñada desde cero con un enfoque en la experiencia de usuario y
+              el
+              diseño visual impactante. Incluye carrito de compras y catálogo dinámico.
+            </p>
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS Grid</span>
+              <span>JavaScript</span>
             </div>
-            <div class="form-group">
-              <label for="email">Correo</label>
-              <input type="email" id="email" placeholder="Escribe tu correo">
+          </div>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="#" class="project-card" target="_blank">
+          <div class="thumbnail">
+            <video autoplay muted loop playsinline src="src/video/PRO3.mp4"></video>
+          </div>
+          <div class="info">
+            <h4>Encriptador de Texto <i class="fas fa-arrow-right"></i></h4>
+            <p>
+              Aplicación web que permite encriptar y desencriptar mensajes para comunicación segura. Interfaz
+              minimalista
+              con validaciones en tiempo real y copiado al portapapeles.
+            </p>
+            <div class="tags">
+              <span>JavaScript</span>
+              <span>Lógica</span>
+              <span>DOM</span>
             </div>
           </div>
-          <div class="form-group">
-            <label for="subject">Asunto</label>
-            <input type="text" id="subject" placeholder="Escribe el asunto">
-          </div>
-          <div class="form-group">
-            <label for="message">Tema</label>
-            <textarea id="message" rows="4" placeholder="Escribe tu mensaje"></textarea>
-          </div>
-          <button type="submit" class="submit-btn">Enviar</button>
-        </form>
-      </div>
-    </section>
-  </main>
+        </a>
 
-  <footer class="footer">
-    <div class="footer__info">
-      <p>@Copyright . Ronny | All Rights Reserved</p>
-    </div>
-  </footer>
+        <!-- Project 3 -->
+        <a href="#" class="project-card" target="_blank">
+          <div class="thumbnail">
+            <video autoplay muted loop playsinline src="src/video/PRO2.mp4"></video>
+          </div>
+          <div class="info">
+            <h4>BlogDeCafé <i class="fas fa-arrow-right"></i></h4>
+            <p>
+              Un sitio web educativo y de estilo de vida centrado en el mundo del café. Implementa técnicas avanzadas de
+              CSS Flexbox y diseño responsive para lectura cómoda.
+            </p>
+            <div class="tags">
+              <span>CSS Avanzado</span>
+              <span>Responsive</span>
+              <span>UX/UI</span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer-text">
+        <p>
+          Inspirado en el diseño de <a href="https://brittanychiang.com/" target="_blank">Brittany Chiang</a>. <br>
+          Construido con <strong>Visual Studio Code</strong>, escrito en <strong>HTML & SCSS</strong>, y desplegado con
+          <strong>Vite</strong>.
+        </p>
+      </footer>
+
+    </main>
+
+  </div> <!-- End Layout -->
+
+  <script type="module" src="/src/js/main.js"></script>
 </body>
-
-<script type="module" src="src/js/index.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-<script>
-  var swiper = new Swiper(".mySwiper", {
-    effect: "coverflow",
-    grabCursor: true,
-    centeredSlides: true,
-    slidesPerView: "auto",
-  });
-</script>
-<canvas id="bg"></canvas>
 
 </html>

@@ -1,31 +1,90 @@
 @use '../base/variables' as v;
-@use '../base/mixin' as m;
 
+// Project Cards
+.project-card {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin-bottom: 2rem;
+    text-decoration: none !important;
+    /* Ensure it doesn't look like a text link */
 
-/* cajas */
+    &:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.03);
+        box-shadow: inset 0 1px 0 0 rgba(148, 163, 184, 0.1);
 
-.projects .cuadro{
-    width: 620px;
-}
+        h4 {
+            color: v.$primary;
+        }
+    }
 
-.projects__detalles {
-    margin-top: 3rem;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10rem;
-    padding: 3rem;
-}
+    .thumbnail {
+        width: 120px;
+        height: 70px;
+        flex-shrink: 0;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        margin-top: 0.5rem;
 
-.projects__detalles--caja {
-    text-align: center;
-    width: 20rem;
-}
+        img,
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
 
-.projects__detalles--info {
-    background-color: v.$oscuro;
-    box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.75);
-    padding: 100px 0;
-}
-.projects p {
-    margin: auto;
+    .info {
+        h4 {
+            font-size: 1.6rem;
+            color: v.$text-main;
+            margin: 0 0 1rem;
+            font-weight: 600;
+            transition: color 0.2s;
+
+            i {
+                font-size: 1.2rem;
+                margin-left: 0.5rem;
+                transform: rotate(-45deg);
+                display: inline-block;
+                transition: transform 0.2s;
+            }
+        }
+
+        p {
+            font-size: 1.4rem;
+            color: v.$text-secondary;
+            line-height: 1.5;
+        }
+
+        .tags {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+
+            span {
+                color: v.$primary;
+                font-size: 1.2rem;
+                font-weight: 500;
+            }
+        }
+    }
+
+    &:hover .info h4 i {
+        transform: rotate(-45deg) translate(2px, -2px);
+    }
+
+    @media (max-width: v.$mobile) {
+        flex-direction: column-reverse;
+
+        .thumbnail {
+            width: 150px;
+            height: 90px;
+        }
+    }
 }

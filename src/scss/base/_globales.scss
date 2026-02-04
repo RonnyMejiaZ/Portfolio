@@ -1,109 +1,160 @@
 @use 'variables' as v;
 
-
-html,
-body {
-    position: relative;
-    height: 100%;
-    scroll-behavior: smooth;
-}
-
-
 html {
     font-size: 62.5%;
     box-sizing: border-box;
-    scroll-padding-top: 0rem;
+    scroll-behavior: smooth;
 }
 
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
 
 body {
-    font-size: 16px;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-family: v.$font-sans;
+    background-color: v.$bg-body;
+    color: v.$text-secondary;
+    font-size: 1.6rem;
+    line-height: 1.6;
     margin: 0;
-    width: 100%;
-}
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 
-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-}
-main {
-    color: white;
-    z-index: 99;
-    position: absolute;
-    text-align: center;
-    width: 100%;
+    // Custom Cursor Spotlight Variable
+    --mouse-x: 0px;
+    --mouse-y: 0px;
 }
 
 h1,
 h2,
-h3 {
-    font-family: elevon, sans-serif;
+h3,
+h4 {
+    margin: 0 0 1rem 0;
+    color: v.$text-main;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 4.8rem;
     font-weight: 700;
-    font-style: normal;
+    letter-spacing: -1px;
 }
 
 h2 {
-    font-size: 3rem;
-    color: v.$primario;
-    text-transform: uppercase;
+    font-size: 2rem;
 }
+
 h3 {
-    font-size: 1.5rem;
-
-}
-
-
-section {
-    margin-bottom: v.$spacing;
-    height: calc(100vh - 92.69px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.cuadro {
-    background: v.$dark-bg;
-    width: 700px;
-}
-
-/* botones */
-
-button {
-    border: none;
-    padding: 0;
-    background-color: v.$primario;
-    cursor: pointer;
+    font-size: 1.6rem;
     text-transform: uppercase;
-}
-
-button:active {
-    box-shadow: 0 0 15px rgba(235, 145, 28, 0.5);
-}
-
-
-/* tipografia */
-
-li {
-    font-size: 1.2rem;
-    list-style: none;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
 }
 
 p {
-    font-size: 15px;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 1.5rem;
+    max-width: 540px;
 }
-
-
 
 a {
-    background-color: transparent;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: pointer;
+
+    &:hover {
+        color: v.$primary;
+    }
 }
 
-a:active {
-    background-color: #eb911c40;
-    box-shadow: 0px 0px 30px 3px #eb911c80;
-    /* transition: box-shadow 0.3s ease; */
-    /* transiciones de sombra */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+::selection {
+    background: v.$highlight;
+    color: v.$text-accent;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    cursor: pointer;
+    font-family: v.$font-sans;
+    border: none;
+    outline: none;
+}
+
+// Utility Classes
+.container {
+    max-width: v.$max-width;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 90%;
+}
+
+.section-title {
+    font-family: v.$font-sans;
+    font-size: 4rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 4rem 0 2rem;
+    color: v.$text-main;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: v.$bg-body;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 3px;
+
+    &:hover {
+        background: rgba(148, 163, 184, 0.5);
+    }
+}
+
+// Utility
+.sticky-header {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+}
+
+// Spotlight Effect
+.spotlight {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    background: radial-gradient(500px circle at var(--mouse-x) var(--mouse-y), rgba(193, 245, 236, 0.05), transparent 80%);
+}
+
+// 3D Background Canvas
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0; // Behind content, above background
+    pointer-events: none; // Let clicks pass through
 }

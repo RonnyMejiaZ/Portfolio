@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronny Mejía | Frontend Developer</title>
+  <meta name="description" content="Portafolio de Ronny Mejía, Product Designer y Frontend Developer.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Spotlight Effect Layer -->
+  <div class="spotlight"></div>
+
+  <div class="screen-layout">
+
+    <!-- LEFT COLUMN (Fixed Header) -->
+    <header>
+      <div class="header-top">
+        <div class="main-info">
+          <h1>Ronny Mejía</h1>
+          <h2>Frontend Developer</h2>
+          <p>
+            Construyo experiencias digitales accesibles, perfectas y atractivas para la web.
+          </p>
+        </div>
+
+        <nav class="nav-links">
+          <div class="nav-item">
+            <a href="#about" class="active">
+              <span class="line"></span>
+              <span class="text">Sobre mí</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="#experience">
+              <span class="line"></span>
+              <span class="text">Experiencia</span>
+            </a>
+          </div>
+          <div class="nav-item">
+            <a href="#projects">
+              <span class="line"></span>
+              <span class="text">Proyectos</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="social-links">
+        <a href="https://github.com/RonnyMejia" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/ronny-ma11-zuleta/" target="_blank" aria-label="LinkedIn"><i
+            class="fab fa-linkedin"></i></a>
+        <a href="mailto:ronnymijiazuleta@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://wa.me/573227798946" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </header>
+
+    <!-- RIGHT COLUMN (Scrollable Content) -->
+    <main>
+
+      <!-- ABOUT SECTION -->
+      <section id="about">
+        <div class="sticky-title">Sobre mí</div>
+        <p>
+          En el 2022, decidí sumergirme en el mundo de la programación y desde entonces he estado creando cosas para la
+          web. Mi interés en el desarrollo web comenzó cuando quería personalizar mi perfil en una red social antigua,
+          lo
+          que me enseñó mucho sobre HTML y CSS.
+        </p>
+        <p>
+          Hoy en día, he tenido el privilegio de construir software para agencias, start-ups y proyectos personales. Mi
+          enfoque principal en estos días es construir productos accesibles e inclusivos y experiencias digitales para
+          una variedad de clientes.
+        </p>
+        <p>
+          Recientemente he estado trabajando con tecnologías como <strong>React, Next.js, Three.js y Tailwind
+            CSS</strong>.
+        </p>
+      </section>
+
+      <!-- EXPERIENCE SECTION -->
+      <section id="experience">
+        <div class="sticky-title">Experiencia</div>
+
+        <!-- Job 1 -->
+        <div class="timeline-item">
+          <div class="date">2023 — ACTUALIDAD</div>
+          <div class="content">
+            <div class="role">Frontend Developer Freelance <span class="company">· Autónomo</span></div>
+            <p class="description">
+              Desarrollo y manutención de sitios web para clientes locales e internacionales. Implementación de diseños
+              modernos y optimización de rendimiento utilizando React y Sass.
+            </p>
+            <div class="tags">
+              <span>React</span>
+              <span>SCSS</span>
+              <span>JavaScript</span>
+              <span>WordPress</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="timeline-item">
+          <div class="date">2022 — 2023</div>
+          <div class="content">
+            <div class="role">Estudiante Full Stack <span class="company">· Oracle Next Education</span></div>
+            <p class="description">
+              Formación intensiva en desarrollo web, lógica de programación y gestión de proyectos ágiles. Creación de
+              múltiples proyectos prácticos evaluados por expertos de la industria.
+            </p>
+            <div class="tags">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>HTML/CSS</span>
+              <span>SQL</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects">
+        <div class="sticky-title">Proyectos</div>
+
+        <!-- Project 1 -->
+        <a href="#" class="project-card" target="_blank">
+          <div class="thumbnail">
+            <video autoplay muted loop playsinline src="src/video/PRO1.mp4"></video>
+          </div>
+          <div class="info">
+            <h4>FrontEnd Store <i class="fas fa-arrow-right"></i></h4>
+            <p>
+              Una plataforma de comercio electrónico diseñada desde cero con un enfoque en la experiencia de usuario y
+              el
+              diseño visual impactante. Incluye carrito de compras y catálogo dinámico.
+            </p>
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS Grid</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="#" class="project-card" target="_blank">
+          <div class="thumbnail">
+            <video autoplay muted loop playsinline src="src/video/PRO3.mp4"></video>
+          </div>
+          <div class="info">
+            <h4>Encriptador de Texto <i class="fas fa-arrow-right"></i></h4>
+            <p>
+              Aplicación web que permite encriptar y desencriptar mensajes para comunicación segura. Interfaz
+              minimalista
+              con validaciones en tiempo real y copiado al portapapeles.
+            </p>
+            <div class="tags">
+              <span>JavaScript</span>
+              <span>Lógica</span>
+              <span>DOM</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project 3 -->
+        <a href="#" class="project-card" target="_blank">
+          <div class="thumbnail">
+            <video autoplay muted loop playsinline src="src/video/PRO2.mp4"></video>
+          </div>
+          <div class="info">
+            <h4>BlogDeCafé <i class="fas fa-arrow-right"></i></h4>
+            <p>
+              Un sitio web educativo y de estilo de vida centrado en el mundo del café. Implementa técnicas avanzadas de
+              CSS Flexbox y diseño responsive para lectura cómoda.
+            </p>
+            <div class="tags">
+              <span>CSS Avanzado</span>
+              <span>Responsive</span>
+              <span>UX/UI</span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer-text">
+        <p>
+          Inspirado en el diseño de <a href="https://brittanychiang.com/" target="_blank">Brittany Chiang</a>. <br>
+          Construido con <strong>Visual Studio Code</strong>, escrito en <strong>HTML & SCSS</strong>, y desplegado con
+          <strong>Vite</strong>.
+        </p>
+      </footer>
+
+    </main>
+
+  </div> <!-- End Layout -->
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+
+</html>

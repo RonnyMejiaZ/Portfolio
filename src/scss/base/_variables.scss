@@ -1,26 +1,27 @@
-$fuente_principal : "Montserrat",
-sans-serif;
+// Brittany Chiang Theme Variables
 
-// Colores
-$blanco: #ffff;
-$oscuro: #272727;
-$primario: #FFC107;
-$secundario: #0097A7;
-$gris: #757575;
-$grisclaro: #DFE9F3;
-$semioscuro: #302f2f;
-// Media Queries
-$telefono: 480px;
-$tablet: 768px;
-$desktop: 1200px;
-$desktopXL: 1400px;
+// Fonts
+$font-sans: 'Inter', sans-serif;
 
-// Fuente
-$font-family: brandon-grotesque, sans-serif;
-$font-weight: 400;
-$font-style: normal;
+// Colors (Slate & Teal Palette)
+$bg-body: #0f172a;
+$text-main: #e2e8f0; // Slate 200
+$text-secondary: #94a3b8; // Slate 400
+$text-accent: #5eead4; // Teal 300
+$dark-navy: #020c1b;
 
-// Variables CSS
-$spacing: 150px;
-$dark-bg: rgba(15, 15, 15, 0.733);
-$super__dark-bg: rgba(15, 15, 15, 0.911);
+// Semantic Colors
+$primary: #5eead4;
+$secondary: #8892b0;
+$highlight: rgba(94, 234, 212, 0.1);
+
+// Layout
+$max-width: 1200px;
+$nav-width: 300px;
+
+// Spacing
+$desktop-gap: 4rem;
+
+// Breakpoints
+$tablet: 1024px;
+$mobile: 768px;

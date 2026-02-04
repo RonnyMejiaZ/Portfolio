@@ -1,0 +1,110 @@
+@use '../base/variables' as v;
+
+// ----------------------
+// LEFT COLUMN (HEADER)
+// ----------------------
+header {
+    width: 48%; // Almost half
+    padding-top: 8rem;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 4rem;
+
+    @media (max-width: v.$tablet) {
+        width: 100%;
+        position: relative;
+        padding-top: 4rem;
+        max-height: auto;
+    }
+
+    .main-info {
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            color: v.$text-main;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: v.$text-main;
+        }
+
+        p {
+            color: v.$text-secondary;
+            max-width: 300px;
+            font-size: 1.6rem;
+            line-height: 1.6;
+        }
+    }
+
+    // Nav Stack
+    .nav-links {
+        margin-top: 4rem;
+        width: max-content;
+
+        @media (max-width: v.$tablet) {
+            display: none; // Often hidden or changed to simple links on mobile in this style
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+
+            a {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+                font-size: 1.3rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: v.$text-secondary;
+
+                .line {
+                    width: 30px;
+                    height: 1px;
+                    background-color: v.$text-secondary;
+                    transition: width 0.3s ease, background 0.3s ease;
+                }
+
+                &:hover,
+                &.active {
+                    color: v.$text-main;
+
+                    .line {
+                        width: 60px;
+                        background-color: v.$text-main;
+                    }
+                }
+            }
+        }
+    }
+
+    // Socials
+    .social-links {
+        margin-top: auto; // Push to bottom
+        display: flex;
+        gap: 2rem;
+
+        @media (max-width: v.$tablet) {
+            margin-top: 4rem;
+        }
+
+        a {
+            font-size: 2.2rem;
+            color: v.$text-secondary;
+
+            &:hover {
+                color: v.$text-main;
+                transform: translateY(-2px);
+            }
+        }
+    }
+}
